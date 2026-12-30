@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Client Presentation — REKAN&amp;</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,15 +13,18 @@
 </head>
 <body>
   <div class="preview-shell">
-    <!-- A. HEADER -->
+    <!-- 1. HEADER -->
     <header class="preview-header">
       <div class="preview-header-inner">
-        <a href="https://rekanand.id" class="brand-mark" aria-label="REKAN& Studio">
-          <span>REKAN&amp;</span>
+        <a href="https://rekanand.id" class="brand-logo-link" aria-label="REKAN& Studio">
+          <img src="/assets/rekan-logo.png" alt="REKAN& Studio" class="brand-logo" />
         </a>
-        <div class="header-center micro-label">CLIENT PRESENTATION SYSTEM</div>
+        <div class="header-center">
+          <span class="crosshair">+</span>
+          <span class="micro-label">CLIENT PRESENTATION SYSTEM</span>
+        </div>
         <div class="header-right">
-          <span id="header-slug" class="micro-index"></span>
+          <span id="header-slug" class="slug-ref"></span>
         </div>
       </div>
     </header>
@@ -31,7 +34,7 @@
       <section id="view-loading" class="plate-center">
         <div class="editorial-plate">
           <span class="micro-label">00 // INITIALIZING PRESENTATION</span>
-          <h2>Menyiapkan dokumen preview...</h2>
+          <h2>Menyiapkan ruang presentasi...</h2>
           <div class="loader-line"></div>
         </div>
       </section>
@@ -56,7 +59,7 @@
       <!-- ERROR / EXPIRED / 404 -->
       <section id="view-error" class="plate-center hidden">
         <div class="editorial-plate reveal">
-          <span id="error-code" class="micro-label" style="color:var(--signal-expired);">404 // NOT FOUND</span>
+          <span id="error-code" class="micro-label" style="color:var(--brand-accent);">404 // NOT FOUND</span>
           <h2 id="error-title">Halaman tidak tersedia</h2>
           <p id="error-desc">Tautan preview tidak ditemukan atau telah kedaluwarsa. Silakan hubungi tim Rekan&amp; Studio.</p>
           <a href="https://rekanand.id" class="btn">Kembali ke rekanand.id &nearr;</a>
@@ -65,11 +68,11 @@
 
       <!-- READY PRESENTATION -->
       <article id="view-ready" class="hidden reveal">
-        <!-- B. PROJECT INTRODUCTION -->
+        <!-- 2. PROJECT INTRODUCTION -->
         <header class="editorial-masthead">
           <div>
             <div class="masthead-kicker">
-              <span class="micro-index">PROJECT // 01</span>
+              <span class="micro-index">PRESENTATION // 01</span>
               <span class="crosshair">+</span>
               <span class="badge active"><span class="status-dot active"></span>LIVE PREVIEW</span>
             </div>
@@ -97,29 +100,41 @@
           </aside>
         </header>
 
-        <!-- C. DOCUMENT PRESENTATION -->
-        <section class="presentation-stage" aria-label="Dokumen Presentasi">
+        <!-- 3. DOCUMENT VIEWPORT -->
+        <section id="stage-container" class="presentation-stage" aria-label="Dokumen Presentasi">
           <div class="stage-ruler">
             <div class="stage-ruler-left">
               <span class="crosshair">+</span>
               <span class="micro-label">02 // DOCUMENT VIEWPORT</span>
+              <span id="iframe-status" class="micro-index">LOADING...</span>
             </div>
             <div class="stage-ruler-right">
-              <span id="iframe-status" class="micro-index">LOADING...</span>
+              <button id="fullscreen-btn" type="button" class="btn btn-sm">Fullscreen &nearr;</button>
+              <a id="open-drive-btn" class="btn btn-sm hidden" target="_blank" rel="noopener noreferrer">Buka di Drive &nearr;</a>
             </div>
           </div>
 
           <div id="iframe-loader" class="loader-line"></div>
 
           <div class="stage-viewport">
-            <iframe id="drive-iframe" title="Document Preview" allow="autoplay" loading="eager"></iframe>
+            <div id="viewport-overlay" class="viewport-loading-overlay">
+              <span class="micro-label">MEMUAT DOKUMEN GOOGLE DRIVE</span>
+              <span class="micro-index">Mohon tunggu beberapa saat...</span>
+            </div>
+            <iframe
+              id="drive-iframe"
+              title="Document Preview"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="eager"
+            ></iframe>
           </div>
 
-          <!-- D. PROJECT INFORMATION & DOWNLOAD -->
+          <!-- 4. PROJECT ACTIONS -->
           <div class="stage-colophon">
             <p class="colophon-note">
-              Dokumen ini disajikan secara eksklusif untuk keperluan peninjauan klien.
-              Jika pratinjau tidak muncul, pastikan browser tidak memblokir cookie pihak ketiga Google atau hubungi tim Rekan&amp; Studio.
+              Dokumen ini disajikan secara eksklusif untuk peninjauan klien.
+              Jika mode fullscreen internal tidak tersedia pada browser atau tipe file tertentu, gunakan tombol <strong>Fullscreen</strong> di atas atau <strong>Buka di Drive</strong>.
             </p>
             <div class="colophon-actions">
               <a id="download-btn" class="btn btn-primary hidden" target="_blank" rel="noopener noreferrer">Download Dokumen &darr;</a>
@@ -129,7 +144,7 @@
       </article>
     </main>
 
-    <!-- E. FOOTER -->
+    <!-- 5. FOOTER -->
     <footer class="preview-footer">
       <div class="preview-footer-inner">
         <span>&copy; <span id="footer-year"></span> Rekan&amp; Studio. Hak cipta materi dimiliki oleh Rekan&amp; Studio &amp; Klien terkait.</span>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   REKAN& STUDIO — BASE & GRAPHIC LANGUAGE
+   REKAN& STUDIO — BASE & GRAPHIC LANGUAGE (V1.1)
    ========================================================================== */
 
 *,
@@ -13,7 +13,8 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -25,7 +26,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 a {
@@ -42,8 +44,33 @@ select {
 }
 
 ::selection {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: var(--brand-accent);
+  color: var(--ink-primary);
+}
+
+/* Official Logo Presentation (Preserves Original Aspect Ratio) */
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: clamp(24px, 3vw, 32px);
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.brand-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line-strong);
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 /* Micrographic & Technical Typography */
@@ -68,27 +95,9 @@ select {
   color: var(--ink-muted);
 }
 
-.brand-mark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  font-size: 20px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-mark .brand-sep {
-  width: 1px;
-  height: 14px;
-  background: var(--line-strong);
-  display: inline-block;
-}
-
 .crosshair {
   font-family: var(--font-mono);
-  color: var(--ink-muted);
+  color: var(--brand-accent);
   font-size: 12px;
   user-select: none;
 }
@@ -116,8 +125,9 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 20px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--ink-primary);
@@ -135,9 +145,14 @@ select {
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: var(--bg-hover);
+  border-color: var(--brand-accent);
+  color: var(--ink-primary);
+}
+
+.btn:focus-visible {
+  outline: 1px solid var(--brand-accent);
+  outline-offset: 2px;
 }
 
 .btn:disabled {
@@ -146,31 +161,32 @@ select {
 }
 
 .btn-primary {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-color: var(--ink-primary);
+  background: var(--brand-accent);
+  color: var(--ink-primary);
+  border-color: var(--brand-accent);
   font-weight: 600;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: transparent;
-  color: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+  color: #ffffff;
 }
 
 .btn-danger {
-  border-color: rgba(226, 100, 90, 0.45);
-  color: var(--signal-expired);
+  border-color: var(--brand-accent-line);
+  color: var(--brand-accent);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: var(--signal-expired);
-  border-color: var(--signal-expired);
-  color: var(--ink-inverse);
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #ffffff;
 }
 
 .btn-sm {
-  padding: 7px 12px;
+  min-height: 34px;
+  padding: 6px 12px;
   font-size: 10px;
   letter-spacing: 0.1em;
 }
@@ -208,7 +224,7 @@ select {
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--line-focus);
+  border-color: var(--brand-accent);
   background: var(--bg-surface);
 }
 
@@ -225,7 +241,7 @@ select {
 .field-error {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--signal-expired);
+  color: var(--brand-accent);
 }
 
 .field-valid {
@@ -248,7 +264,7 @@ select {
 .toggle-row input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: var(--ink-primary);
+  accent-color: var(--brand-accent);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -268,20 +284,20 @@ select {
 }
 
 .badge.active {
-  border-color: rgba(99, 212, 140, 0.35);
+  border-color: rgba(90, 212, 138, 0.35);
   color: var(--signal-active);
 }
 
 .badge.expired {
-  border-color: rgba(226, 100, 90, 0.4);
-  color: var(--signal-expired);
+  border-color: var(--brand-accent-line);
+  color: var(--brand-accent);
 }
 
 /* Toast */
 .toast-stack {
   position: fixed;
-  right: var(--gutter);
-  bottom: var(--gutter);
+  right: max(var(--gutter), var(--safe-right));
+  bottom: max(var(--gutter), var(--safe-bottom));
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -291,6 +307,7 @@ select {
 .toast {
   background: var(--bg-elevated);
   border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--brand-accent);
   padding: 12px 18px;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -300,15 +317,15 @@ select {
 }
 
 .toast.error {
-  border-color: var(--signal-expired);
-  color: var(--signal-expired);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
 }
 
 /* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 6, 6, 0.86);
+  background: rgba(6, 6, 8, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -350,7 +367,7 @@ select {
 
 .loader-line {
   width: 100%;
-  height: 1px;
+  height: 2px;
   background: var(--line-hairline);
   overflow: hidden;
   position: relative;
@@ -361,7 +378,7 @@ select {
   position: absolute;
   inset: 0;
   width: 30%;
-  background: var(--ink-primary);
+  background: var(--brand-accent);
   animation: scanLine 1.15s infinite var(--ease-editorial);
 }
 

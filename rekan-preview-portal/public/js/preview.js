@@ -24,6 +24,53 @@ function renderError(code, title, desc) {
   showView("error");
 }
 
+function setupFullscreenControls() {
+  const stage = document.getElementById("stage-container");
+  const btn = document.getElementById("fullscreen-btn");
+  if (!stage || !btn) return;
+
+  const canFullscreen = Boolean(
+    document.fullscreenEnabled ||
+    document.webkitFullscreenEnabled ||
+    stage.requestFullscreen ||
+    stage.webkitRequestFullscreen
+  );
+
+  if (!canFullscreen) {
+    btn.classList.add("hidden");
+    return;
+  }
+
+  const updateLabel = () => {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    btn.textContent = isFs ? "Keluar Fullscreen ×" : "Fullscreen ↗";
+  };
+
+  btn.addEventListener("click", async () => {
+    try {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) {
+        if (stage.requestFullscreen) {
+          await stage.requestFullscreen();
+        } else if (stage.webkitRequestFullscreen) {
+          stage.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    } catch {
+      // Browser blocked fullscreen; fallback "Buka di Drive" remains available
+    }
+  });
+
+  document.addEventListener("fullscreenchange", updateLabel);
+  document.addEventListener("webkitfullscreenchange", updateLabel);
+}
+
 function renderReady(project) {
   document.title = `${project.projectName} — REKAN&`;
   document.getElementById("header-slug").textContent = `/${project.slug}`;
@@ -58,16 +105,26 @@ function renderReady(project) {
     dlBtn.classList.remove("hidden");
   }
 
+  const openDriveBtn = document.getElementById("open-drive-btn");
+  if (project.openUrl) {
+    openDriveBtn.href = project.openUrl;
+    openDriveBtn.classList.remove("hidden");
+  }
+
   const iframe = document.getElementById("drive-iframe");
   const statusEl = document.getElementById("iframe-status");
   const loaderEl = document.getElementById("iframe-loader");
+  const overlayEl = document.getElementById("viewport-overlay");
 
   iframe.addEventListener("load", () => {
     statusEl.textContent = "READY";
     loaderEl.classList.add("hidden");
+    overlayEl.classList.add("is-hidden");
+    setTimeout(() => overlayEl.classList.add("hidden"), 400);
   });
 
   iframe.src = project.embedUrl;
+  setupFullscreenControls();
   showView("ready");
 }
 

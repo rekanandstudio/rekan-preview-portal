@@ -7,7 +7,8 @@ const state = {
   projects: [],
   editingSlug: null,
   deletingSlug: null,
-  slugManuallyEdited: false
+  slugManuallyEdited: false,
+  isSubmitting: false
 };
 
 const els = {
@@ -245,6 +246,7 @@ els.searchInput.addEventListener("input", renderProjects);
 
 els.form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (state.isSubmitting) return;
   els.formError.classList.add("hidden");
 
   const slug = slugify(els.slug.value);
@@ -279,15 +281,25 @@ els.form.addEventListener("submit", async (e) => {
     allowDownload: els.allowDownload.checked
   };
 
+  state.isSubmitting = true;
   els.submitBtn.disabled = true;
   els.submitBtn.textContent = "Menyimpan...";
 
-  const res = state.editingSlug
-    ? await AdminAPI.updateProject(state.editingSlug, payload)
-    : await AdminAPI.createProject(payload);
-
-  els.submitBtn.disabled = false;
-  els.submitBtn.textContent = state.editingSlug ? "Simpan Perubahan" : "Simpan & Generate URL";
+  const previousSlug = state.editingSlug;
+  let res;
+  try {
+    res = previousSlug
+      ? await AdminAPI.updateProject(previousSlug, payload)
+      : await AdminAPI.createProject(payload);
+  } catch (error) {
+    els.formError.textContent = "Koneksi bermasalah. Periksa jaringan lalu coba lagi.";
+    els.formError.classList.remove("hidden");
+    return;
+  } finally {
+    state.isSubmitting = false;
+    els.submitBtn.disabled = false;
+    els.submitBtn.textContent = state.editingSlug ? "Simpan Perubahan" : "Simpan & Generate URL";
+  }
 
   if (!res.ok) {
     els.formError.textContent = res.data.error || "Gagal menyimpan proyek.";
@@ -295,7 +307,17 @@ els.form.addEventListener("submit", async (e) => {
     return;
   }
 
-  showToast(state.editingSlug ? "Proyek diperbarui." : `Preview /${res.data.project.slug} berhasil dibuat.`);
+  // Merge server-confirmed project immediately into state, then reconcile with strong-consistency list
+  const savedProject = res.data.project;
+  if (savedProject) {
+    state.projects = [
+      savedProject,
+      ...state.projects.filter((p) => p.slug !== savedProject.slug && p.slug !== previousSlug)
+    ];
+    renderProjects();
+  }
+
+  showToast(previousSlug ? "Proyek diperbarui." : `Preview /${savedProject.slug} berhasil dibuat.`);
   resetForm();
   await loadProjects();
 });
