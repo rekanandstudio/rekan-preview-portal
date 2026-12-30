@@ -1,22 +1,38 @@
-const PATTERNS = [
-  /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/,
-  /drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/,
-  /docs\.google\.com\/(?:document|presentation|spreadsheets)\/d\/([a-zA-Z0-9_-]{10,})/
-];
+export function validateDriveUrl(rawUrl = "") {
+  const value = String(rawUrl).trim();
+  if (!value) return { valid: false, message: "URL Google Drive wajib diisi." };
 
-export function validateDriveUrl(url = "") {
-  const trimmed = String(url).trim();
-  if (!trimmed) {
-    return { valid: false, message: "URL Google Drive wajib diisi." };
+  let url;
+  try { url = new URL(value); } catch {
+    return { valid: false, message: "Masukkan URL Google Drive yang valid." };
   }
-  for (const regex of PATTERNS) {
-    const match = trimmed.match(regex);
-    if (match && match[1]) {
-      return { valid: true, fileId: match[1], message: `FILE_ID terdeteksi: ${match[1]}` };
+
+  if (url.protocol !== "https:" || url.username || url.password) {
+    return { valid: false, message: "Link harus menggunakan HTTPS dan berasal langsung dari Google Drive." };
+  }
+
+  const patterns = [
+    { host: "drive.google.com", regex: /^\/file\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ },
+    { host: "docs.google.com", regex: /^\/document\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ },
+    { host: "docs.google.com", regex: /^\/presentation\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ },
+    { host: "docs.google.com", regex: /^\/spreadsheets\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ }
+  ];
+
+  for (const pattern of patterns) {
+    if (url.hostname !== pattern.host) continue;
+    const match = url.pathname.match(pattern.regex);
+    if (match?.[1]) return { valid: true, fileId: match[1], message: `FILE_ID terdeteksi: ${match[1]}` };
+  }
+
+  if (url.hostname === "drive.google.com" && ["/open", "/uc"].includes(url.pathname)) {
+    const fileId = url.searchParams.get("id") || "";
+    if (/^[a-zA-Z0-9_-]{10,}$/.test(fileId)) {
+      return { valid: true, fileId, message: `FILE_ID terdeteksi: ${fileId}` };
     }
   }
+
   return {
     valid: false,
-    message: "Link tidak valid. Contoh: https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
+    message: "Link tidak valid. Gunakan link share resmi dari drive.google.com atau docs.google.com."
   };
 }
