@@ -1,0 +1,31 @@
+:root {
+  /* REKAN& Dark Editorial Palette */
+  --bg-primary: #0a0a0a;
+  --bg-surface: #111111;
+  --bg-elevated: #161616;
+  --bg-hover: #1d1d1d;
+
+  --text-primary: #f2f2ef;
+  --text-secondary: #9c9c96;
+  --text-muted: #666660;
+
+  --border-subtle: rgba(242, 242, 239, 0.11);
+  --border-strong: rgba(242, 242, 239, 0.24);
+  --border-focus: #f2f2ef;
+
+  --accent-signal: #e5e5e0;
+  --status-active: #5ad48a;
+  --status-expired: #e06259;
+  --status-warn: #d8a657;
+
+  /* Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --radius-none: 0px;
+  --radius-sharp: 2px;
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1320px;
+}
