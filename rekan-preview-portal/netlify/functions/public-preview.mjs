@@ -1,5 +1,5 @@
 import { verifyPreviewPassword } from "./_lib/auth.mjs";
-import { buildDownloadUrl, buildEmbedUrl } from "./_lib/drive.mjs";
+import { buildDownloadUrl, buildEmbedUrl, buildOpenUrl } from "./_lib/drive.mjs";
 import { isExpired, json, normalizeSlug, parseBody } from "./_lib/http.mjs";
 import { getProjectBySlug } from "./_lib/store.mjs";
 
@@ -17,6 +17,7 @@ function buildPublicPayload(project) {
     description: project.description || "",
     category: project.category || "",
     embedUrl: buildEmbedUrl(project.fileId, project.driveType),
+    openUrl: buildOpenUrl(project.fileId, project.driveType),
     allowDownload: Boolean(project.allowDownload),
     downloadUrl: project.allowDownload
       ? buildDownloadUrl(project.fileId, project.driveType)
