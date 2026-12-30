@@ -4,7 +4,9 @@ const STORE_NAME = "rekan-previews";
 const KEY_PREFIX = "project:";
 
 function getProjectStore() {
-  return getStore(STORE_NAME);
+  // Strong consistency ensures newly created/updated/deleted projects
+  // are immediately visible on subsequent list() and get() calls.
+  return getStore({ name: STORE_NAME, consistency: "strong" });
 }
 
 export async function listProjects() {
