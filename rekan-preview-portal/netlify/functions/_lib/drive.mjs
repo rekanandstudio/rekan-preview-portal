@@ -57,3 +57,10 @@ export function buildDownloadUrl(fileId, type = "file") {
   if (type === "spreadsheets") return `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`;
   return `https://drive.google.com/uc?export=download&id=${fileId}`;
 }
+
+export function buildOpenUrl(fileId, type = "file") {
+  if (type === "document") return `https://docs.google.com/document/d/${fileId}/view`;
+  if (type === "presentation") return `https://docs.google.com/presentation/d/${fileId}/present`;
+  if (type === "spreadsheets") return `https://docs.google.com/spreadsheets/d/${fileId}/view`;
+  return `https://drive.google.com/file/d/${fileId}/view`;
+}
