@@ -138,11 +138,13 @@ function renderProjects() {
   }
 
   els.projectList.innerHTML = filtered
-    .map((p) => {
+    .map((p, idx) => {
       const expired = isExpiredDate(p.expirationDate);
       const previewUrl = `${CONFIG.PUBLIC_DISPLAY_ORIGIN}/${p.slug}`;
+      const num = String(idx + 1).padStart(2, "0");
       return `
         <article class="project-row" data-slug="${escapeHTML(p.slug)}">
+          <div class="row-index">${num}</div>
           <div>
             <div class="project-meta">
               <span class="badge ${expired ? "expired" : "active"}">
