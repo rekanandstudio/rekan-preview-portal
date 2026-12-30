@@ -1,6 +1,6 @@
 {
   "name": "rekan-preview-portal",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "REKAN& PREVIEW PORTAL — Client preview system powered by Google Drive, Netlify Functions, and Netlify Blobs.",

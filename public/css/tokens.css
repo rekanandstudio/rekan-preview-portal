@@ -1,0 +1,54 @@
+/* ==========================================================================
+   REKAN& STUDIO — BRAND DESIGN TOKENS (V1.1)
+   Extracted from Official Logo:
+   - Brand Off-White (ReKAN): #EDEDED
+   - Brand Crimson (&):       #D81656
+   ========================================================================== */
+
+:root {
+  /* Surfaces — Deep Editorial Charcoal */
+  --bg-canvas: #08080a;
+  --bg-surface: #0e0e11;
+  --bg-elevated: #141418;
+  --bg-hover: #1b1b20;
+
+  /* Ink — Derived from Logo White (#EDEDED) */
+  --ink-primary: #ededed;
+  --ink-secondary: #9c9ba2;
+  --ink-muted: #62616a;
+  --ink-inverse: #08080a;
+
+  /* Brand Accent — Derived from Logo Ampersand (#D81656) */
+  --brand-accent: #d81656;
+  --brand-accent-hover: #eb2465;
+  --brand-accent-soft: rgba(216, 22, 86, 0.14);
+  --brand-accent-line: rgba(216, 22, 86, 0.45);
+
+  /* Hairlines & Structural Grids */
+  --line-hairline: rgba(237, 237, 237, 0.11);
+  --line-strong: rgba(237, 237, 237, 0.26);
+  --line-focus: #d81656;
+
+  /* Semantic Indicators */
+  --signal-active: #5ad48a;
+  --signal-expired: #d81656;
+  --signal-warn: #d8a657;
+
+  /* Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+
+  /* Layout & Safe Areas */
+  --max-width: 1440px;
+  --gutter: clamp(16px, 3.2vw, 44px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

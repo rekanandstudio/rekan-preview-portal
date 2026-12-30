@@ -1,11 +1,11 @@
 [build]
-  publish = "rekan-preview-portal/public"
-  functions = "rekan-preview-portal/netlify/functions"
+  publish = "public"
+  functions = "netlify/functions"
 
 [functions]
   node_bundler = "esbuild"
 
-# API routes
+# --- API Routes ---
 [[redirects]]
   from = "/api/auth/login"
   to = "/.netlify/functions/auth-login"
@@ -36,7 +36,7 @@
   to = "/.netlify/functions/public-preview"
   status = 200
 
-# Admin page
+# --- Admin Area ---
 [[redirects]]
   from = "/admin"
   to = "/admin.html"
@@ -47,17 +47,16 @@
   to = "/admin.html"
   status = 200
 
-# Client preview slug fallback. Static files and index.html take precedence.
+# --- Client Preview Slug Fallback (Static files & /index.html take precedence) ---
 [[redirects]]
   from = "/*"
   to = "/preview.html"
   status = 200
 
-# Baseline security headers
+# --- Security Headers ---
 [[headers]]
   for = "/*"
   [headers.values]
+    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "DENY"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
