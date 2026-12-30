@@ -1,34 +1,46 @@
 const DRIVE_PATTERNS = [
-  { type: "file", regex: /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/ },
-  { type: "file", regex: /drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/ },
-  { type: "document", regex: /docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]{10,})/ },
-  { type: "presentation", regex: /docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]{10,})/ },
-  { type: "spreadsheets", regex: /docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]{10,})/ }
+  { host: "drive.google.com", type: "file", regex: /^\/file\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ },
+  { host: "drive.google.com", type: "file", regex: /^\/(?:open|uc)$/ },
+  { host: "docs.google.com", type: "document", regex: /^\/document\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ },
+  { host: "docs.google.com", type: "presentation", regex: /^\/presentation\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ },
+  { host: "docs.google.com", type: "spreadsheets", regex: /^\/spreadsheets\/d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/ }
 ];
 
 export function parseGoogleDriveUrl(rawUrl = "") {
-  const url = String(rawUrl).trim();
-  if (!url) {
-    return { valid: false, error: "URL Google Drive wajib diisi." };
+  let url;
+  try {
+    url = new URL(String(rawUrl).trim());
+  } catch {
+    return { valid: false, error: "Masukkan URL Google Drive yang valid." };
   }
 
-  for (const { type, regex } of DRIVE_PATTERNS) {
-    const match = url.match(regex);
-    if (match && match[1]) {
-      const fileId = match[1];
+  if (url.protocol !== "https:" || url.username || url.password) {
+    return { valid: false, error: "Link harus menggunakan HTTPS dan berasal langsung dari Google Drive." };
+  }
+
+  for (const pattern of DRIVE_PATTERNS) {
+    if (url.hostname !== pattern.host) continue;
+    const match = url.pathname.match(pattern.regex);
+    let fileId = match?.[1] || "";
+
+    if (!fileId && pattern.host === "drive.google.com" && (url.pathname === "/open" || url.pathname === "/uc")) {
+      fileId = url.searchParams.get("id") || "";
+    }
+
+    if (fileId && /^[a-zA-Z0-9_-]{10,}$/.test(fileId)) {
       return {
         valid: true,
         fileId,
-        driveType: type,
-        embedUrl: buildEmbedUrl(fileId, type),
-        downloadUrl: buildDownloadUrl(fileId, type)
+        driveType: pattern.type,
+        embedUrl: buildEmbedUrl(fileId, pattern.type),
+        downloadUrl: buildDownloadUrl(fileId, pattern.type)
       };
     }
   }
 
   return {
     valid: false,
-    error: "Format link Google Drive tidak valid. Gunakan link share seperti https://drive.google.com/file/d/FILE_ID/view"
+    error: "Format link Google Drive tidak valid. Gunakan link share resmi dari drive.google.com atau docs.google.com."
   };
 }
 
