@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — REKAN&amp; PREVIEW PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-panel reveal">
+      <div class="meta-index">
+        <span class="brand-mark">REKAN&amp;</span>
+        <span class="micro-label">INTERNAL ACCESS</span>
+      </div>
+      <h1>Preview Portal</h1>
+      <p class="subtitle">Masuk untuk mengelola halaman presentasi klien.</p>
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="admin-password">Admin Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required placeholder="••••••••••••" />
+          <span id="login-error" class="field-error hidden"></span>
+        </div>
+        <button id="login-btn" type="submit" class="btn btn-primary">Masuk ke Portal &rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN WORKSPACE -->
+  <div id="admin-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mark">
+          <span>REKAN&amp;</span>
+          <span class="brand-sep"></span>
+          <span class="micro-label">PREVIEW PORTAL // ADMIN</span>
+        </div>
+        <div class="topbar-right">
+          <span id="project-count" class="micro-index">0 PROJECTS</span>
+          <button id="logout-btn" class="btn btn-sm">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <!-- LEFT: GENERATOR / EDITOR -->
+      <section class="panel-editor">
+        <div class="panel-header">
+          <h2 id="form-title">01 / Buat Preview Baru</h2>
+          <button id="cancel-edit-btn" class="btn btn-sm hidden" type="button">Batal Edit</button>
+        </div>
+        <div class="panel-body">
+          <form id="project-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="projectName">Project Name *</label>
+              <input id="projectName" name="projectName" type="text" required placeholder="Contoh: Annual Report 2026" />
+            </div>
+
+            <div class="field">
+              <label for="clientName">Client Name *</label>
+              <input id="clientName" name="clientName" type="text" required placeholder="Contoh: Bank Kalbar" />
+            </div>
+
+            <div class="field">
+              <label for="slug">Custom Slug *</label>
+              <input id="slug" name="slug" type="text" required placeholder="bank-kalbar" />
+              <div id="slug-preview" class="slug-preview-box">https://preview.rekanand.id/</div>
+            </div>
+
+            <div class="field">
+              <label for="driveUrl">Google Drive File URL *</label>
+              <input id="driveUrl" name="driveUrl" type="url" required placeholder="https://drive.google.com/file/d/.../view?usp=sharing" />
+              <span id="drive-feedback" class="field-hint">Pastikan file Drive diatur ke "Anyone with the link — Viewer".</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="category">Category (Opsional)</label>
+                <input id="category" name="category" type="text" placeholder="Brand Identity / Deck" />
+              </div>
+              <div class="field">
+                <label for="expirationDate">Expiration Date (Opsional)</label>
+                <input id="expirationDate" name="expirationDate" type="date" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="description">Project Description (Opsional)</label>
+              <textarea id="description" name="description" placeholder="Catatan singkat atau konteks materi untuk klien..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="password">Password Protection (Opsional)</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Kosongkan jika publik" />
+              <label id="clear-password-wrap" class="hidden" style="display:flex;align-items:center;gap:8px;margin-top:4px;cursor:pointer;">
+                <input id="clearPassword" type="checkbox" />
+                <span class="field-hint">Hapus proteksi password saat ini</span>
+              </label>
+            </div>
+
+            <label class="toggle-row">
+              <div>
+                <div class="micro-label" style="color:var(--ink-primary);">Download Button</div>
+                <div class="field-hint">Tampilkan tombol unduh di halaman klien</div>
+              </div>
+              <input id="allowDownload" name="allowDownload" type="checkbox" />
+            </label>
+
+            <div class="security-note">
+              <strong>Catatan Google Drive:</strong> Password portal membatasi akses halaman preview, namun tidak mengunci file sumber di Google Drive jika link aslinya dibagikan. Pencegahan download sepenuhnya bergantung pada pengaturan izin Google Drive.
+            </div>
+
+            <span id="form-error" class="field-error hidden"></span>
+
+            <button id="submit-btn" type="submit" class="btn btn-primary">Simpan &amp; Generate URL</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- RIGHT: PROJECT LEDGER -->
+      <section class="panel-ledger">
+        <div class="panel-header">
+          <h2>02 / Daftar Proyek Preview</h2>
+          <button id="refresh-btn" class="btn btn-sm" type="button">Refresh</button>
+        </div>
+        <div class="toolbar">
+          <input id="search-input" class="search-input" type="search" placeholder="Cari proyek berdasarkan nama, klien, kategori, atau slug..." />
+        </div>
+        <div id="list-loader" class="loader-line hidden"></div>
+        <div id="project-list" class="project-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- DELETE MODAL -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="micro-label" style="color:var(--signal-expired);">KONFIRMASI HAPUS</span>
+      <h3>Hapus halaman preview?</h3>
+      <p id="delete-modal-text">Tindakan ini akan menghapus halaman preview dari portal. File asli di Google Drive tidak akan terhapus.</p>
+      <div class="modal-actions">
+        <button id="cancel-delete-btn" class="btn btn-sm" type="button">Batal</button>
+        <button id="confirm-delete-btn" class="btn btn-sm btn-danger" type="button">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

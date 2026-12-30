@@ -1,0 +1,41 @@
+/* ==========================================================================
+   REKAN& STUDIO — DESIGN TOKENS
+   Editorial Dark Monochrome / Experimental Graphic System
+   ========================================================================== */
+
+:root {
+  /* Palette — Stark Monochrome & Warm Bone Ink */
+  --bg-canvas: #080808;
+  --bg-surface: #0e0e0e;
+  --bg-elevated: #141414;
+  --bg-hover: #1b1b1b;
+
+  --ink-primary: #f2f1ed;
+  --ink-secondary: #9a9994;
+  --ink-muted: #5c5b57;
+  --ink-inverse: #080808;
+
+  /* Hairlines & Structural Grids */
+  --line-hairline: rgba(242, 241, 237, 0.12);
+  --line-strong: rgba(242, 241, 237, 0.28);
+  --line-focus: #f2f1ed;
+
+  /* Semantic Indicators (Restrained, High-Contrast) */
+  --signal-active: #63d48c;
+  --signal-expired: #e2645a;
+  --signal-warn: #d8a657;
+
+  /* Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+
+  /* Layout */
+  --max-width: 1440px;
+  --gutter: clamp(18px, 3vw, 40px);
+}
