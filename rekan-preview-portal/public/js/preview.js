@@ -25,21 +25,25 @@ function renderError(code, title, desc) {
 }
 
 function renderReady(project) {
-  document.title = `${project.projectName} — REKAN& PREVIEW`;
+  document.title = `${project.projectName} — REKAN&`;
   document.getElementById("header-slug").textContent = `/${project.slug}`;
   document.getElementById("meta-client").textContent = project.clientName;
   document.getElementById("project-title").textContent = project.projectName;
 
-  const catEl = document.getElementById("meta-category");
   if (project.category) {
-    catEl.textContent = project.category;
-    catEl.classList.remove("hidden");
+    document.getElementById("meta-category").textContent = project.category;
+    document.getElementById("row-category").classList.remove("hidden");
   }
 
-  const expEl = document.getElementById("meta-expiry");
+  if (project.updatedAt) {
+    const isoDate = String(project.updatedAt).slice(0, 10);
+    document.getElementById("meta-updated").textContent = formatDateID(isoDate);
+    document.getElementById("row-updated").classList.remove("hidden");
+  }
+
   if (project.expirationDate) {
-    expEl.textContent = `AVAILABLE UNTIL ${formatDateID(project.expirationDate).toUpperCase()}`;
-    expEl.classList.remove("hidden");
+    document.getElementById("meta-expiry").textContent = formatDateID(project.expirationDate);
+    document.getElementById("row-expiry").classList.remove("hidden");
   }
 
   const descEl = document.getElementById("project-desc");
@@ -94,7 +98,7 @@ async function init() {
   }
 
   if (ok && data.status === "password_required") {
-    document.getElementById("pw-meta").textContent = `CLIENT: ${data.project.clientName.toUpperCase()}`;
+    document.getElementById("pw-meta").textContent = `CLIENT // ${data.project.clientName.toUpperCase()}`;
     document.getElementById("pw-title").textContent = data.project.projectName;
     document.title = `Protected — ${data.project.projectName} — REKAN&`;
     showView("password");
@@ -112,7 +116,7 @@ async function init() {
 
       const unlock = await PublicAPI.unlockPreview(slug, input.value);
       submitBtn.disabled = false;
-      submitBtn.textContent = "Buka Preview";
+      submitBtn.textContent = "Buka Presentasi →";
 
       if (!unlock.ok) {
         errEl.textContent = unlock.data.error || "Password salah.";
