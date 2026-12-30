@@ -12,42 +12,45 @@
   <link rel="stylesheet" href="/css/admin.css" />
 </head>
 <body>
+  <!-- AUTH SCREEN -->
   <section id="auth-screen" class="auth-screen">
-    <div class="auth-panel">
+    <div class="auth-panel reveal">
       <div class="meta-index">
         <span class="brand-mark">REKAN&amp;</span>
-        <span class="micro-label">ADMIN ACCESS</span>
+        <span class="micro-label">INTERNAL ACCESS</span>
       </div>
       <h1>Preview Portal</h1>
-      <p class="subtitle">Masuk untuk mengelola halaman preview klien.</p>
+      <p class="subtitle">Masuk untuk mengelola halaman presentasi klien.</p>
       <form id="login-form" class="form-grid">
         <div class="field">
           <label for="admin-password">Admin Password</label>
           <input id="admin-password" type="password" autocomplete="current-password" required placeholder="••••••••••••" />
           <span id="login-error" class="field-error hidden"></span>
         </div>
-        <button id="login-btn" type="submit" class="btn btn-primary">Masuk ke Portal</button>
+        <button id="login-btn" type="submit" class="btn btn-primary">Masuk ke Portal &rarr;</button>
       </form>
     </div>
   </section>
 
+  <!-- ADMIN WORKSPACE -->
   <div id="admin-app" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand-mark">
           <span>REKAN&amp;</span>
-          <span class="divider-slash">/</span>
-          <span class="micro-label">PREVIEW PORTAL ADMIN</span>
+          <span class="brand-sep"></span>
+          <span class="micro-label">PREVIEW PORTAL // ADMIN</span>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span id="project-count" class="micro-label">0 PROJECTS</span>
+        <div class="topbar-right">
+          <span id="project-count" class="micro-index">0 PROJECTS</span>
           <button id="logout-btn" class="btn btn-sm">Logout</button>
         </div>
       </div>
     </header>
 
     <main class="admin-layout">
-      <section class="panel">
+      <!-- LEFT: GENERATOR / EDITOR -->
+      <section class="panel-editor">
         <div class="panel-header">
           <h2 id="form-title">01 / Buat Preview Baru</h2>
           <button id="cancel-edit-btn" class="btn btn-sm hidden" type="button">Batal Edit</button>
@@ -103,7 +106,7 @@
 
             <label class="toggle-row">
               <div>
-                <div class="micro-label" style="color:var(--text-primary);">Download Button</div>
+                <div class="micro-label" style="color:var(--ink-primary);">Download Button</div>
                 <div class="field-hint">Tampilkan tombol unduh di halaman klien</div>
               </div>
               <input id="allowDownload" name="allowDownload" type="checkbox" />
@@ -120,13 +123,14 @@
         </div>
       </section>
 
-      <section class="panel">
+      <!-- RIGHT: PROJECT LEDGER -->
+      <section class="panel-ledger">
         <div class="panel-header">
           <h2>02 / Daftar Proyek Preview</h2>
           <button id="refresh-btn" class="btn btn-sm" type="button">Refresh</button>
         </div>
         <div class="toolbar">
-          <input id="search-input" class="search-input" type="search" placeholder="Cari berdasarkan nama proyek, klien, kategori, atau slug..." />
+          <input id="search-input" class="search-input" type="search" placeholder="Cari proyek berdasarkan nama, klien, kategori, atau slug..." />
         </div>
         <div id="list-loader" class="loader-line hidden"></div>
         <div id="project-list" class="project-list"></div>
@@ -134,9 +138,10 @@
     </main>
   </div>
 
+  <!-- DELETE MODAL -->
   <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <span class="micro-label" style="color:var(--status-expired);">KONFIRMASI HAPUS</span>
+      <span class="micro-label" style="color:var(--signal-expired);">KONFIRMASI HAPUS</span>
       <h3>Hapus halaman preview?</h3>
       <p id="delete-modal-text">Tindakan ini akan menghapus halaman preview dari portal. File asli di Google Drive tidak akan terhapus.</p>
       <div class="modal-actions">

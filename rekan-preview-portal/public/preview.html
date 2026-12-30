@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preview — REKAN&amp;</title>
+  <title>Client Presentation — REKAN&amp;</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,87 +13,130 @@
 </head>
 <body>
   <div class="preview-shell">
+    <!-- A. HEADER -->
     <header class="preview-header">
       <div class="preview-header-inner">
-        <div class="brand-mark">
+        <a href="https://rekanand.id" class="brand-mark" aria-label="REKAN& Studio">
           <span>REKAN&amp;</span>
-          <span class="divider-slash">/</span>
-          <span class="micro-label">CLIENT PREVIEW</span>
+        </a>
+        <div class="header-center micro-label">CLIENT PRESENTATION SYSTEM</div>
+        <div class="header-right">
+          <span id="header-slug" class="micro-index"></span>
         </div>
-        <span id="header-slug" class="micro-label"></span>
       </div>
     </header>
 
     <main class="preview-main">
-      <section id="view-loading" class="state-center">
-        <div class="state-card">
-          <span class="micro-label">MEMUAT MATERI</span>
+      <!-- LOADING STATE -->
+      <section id="view-loading" class="plate-center">
+        <div class="editorial-plate">
+          <span class="micro-label">00 // INITIALIZING PRESENTATION</span>
           <h2>Menyiapkan dokumen preview...</h2>
           <div class="loader-line"></div>
         </div>
       </section>
 
-      <section id="view-password" class="state-center hidden">
-        <div class="state-card">
-          <span id="pw-meta" class="micro-label">PROTECTED PREVIEW</span>
+      <!-- PASSWORD GATE -->
+      <section id="view-password" class="plate-center hidden">
+        <div class="editorial-plate reveal">
+          <span id="pw-meta" class="micro-label">PROTECTED PRESENTATION</span>
           <h2 id="pw-title">Akses Terbatas</h2>
-          <p>Halaman preview ini dilindungi password. Masukkan kode akses dari tim Rekan&amp; Studio.</p>
+          <p>Halaman presentasi ini dilindungi kode akses. Masukkan password yang diberikan oleh tim Rekan&amp; Studio.</p>
           <form id="pw-form" class="form-grid">
             <div class="field">
-              <label for="preview-password">Password Akses</label>
+              <label for="preview-password">Access Password</label>
               <input id="preview-password" type="password" required placeholder="Masukkan password..." />
               <span id="pw-error" class="field-error hidden"></span>
             </div>
-            <button id="pw-submit" type="submit" class="btn btn-primary">Buka Preview</button>
+            <button id="pw-submit" type="submit" class="btn btn-primary">Buka Presentasi &rarr;</button>
           </form>
         </div>
       </section>
 
-      <section id="view-error" class="state-center hidden">
-        <div class="state-card">
-          <span id="error-code" class="micro-label" style="color:var(--status-expired);">404 // NOT FOUND</span>
+      <!-- ERROR / EXPIRED / 404 -->
+      <section id="view-error" class="plate-center hidden">
+        <div class="editorial-plate reveal">
+          <span id="error-code" class="micro-label" style="color:var(--signal-expired);">404 // NOT FOUND</span>
           <h2 id="error-title">Halaman tidak tersedia</h2>
           <p id="error-desc">Tautan preview tidak ditemukan atau telah kedaluwarsa. Silakan hubungi tim Rekan&amp; Studio.</p>
+          <a href="https://rekanand.id" class="btn">Kembali ke rekanand.id &nearr;</a>
         </div>
       </section>
 
-      <article id="view-ready" class="hidden">
-        <div class="editorial-head">
+      <!-- READY PRESENTATION -->
+      <article id="view-ready" class="hidden reveal">
+        <!-- B. PROJECT INTRODUCTION -->
+        <header class="editorial-masthead">
           <div>
-            <div class="meta-strip">
-              <span class="micro-label">CLIENT: <strong id="meta-client" style="color:var(--text-primary);"></strong></span>
-              <span id="meta-category" class="badge hidden"></span>
-              <span id="meta-expiry" class="micro-label hidden"></span>
+            <div class="masthead-kicker">
+              <span class="micro-index">PROJECT // 01</span>
+              <span class="crosshair">+</span>
+              <span class="badge active"><span class="status-dot active"></span>LIVE PREVIEW</span>
             </div>
             <h1 id="project-title" class="editorial-title"></h1>
             <p id="project-desc" class="editorial-desc hidden"></p>
           </div>
-          <div class="editorial-actions">
-            <a id="download-btn" class="btn btn-primary hidden" target="_blank" rel="noopener noreferrer">Download Dokumen</a>
-          </div>
-        </div>
 
-        <section class="stage-frame">
-          <div class="stage-bar">
-            <span class="micro-label">DOCUMENT VIEWPORT // GOOGLE DRIVE EMBED</span>
-            <span id="iframe-status" class="micro-label">LOADING...</span>
+          <aside class="spec-ledger" aria-label="Informasi Proyek">
+            <div class="spec-row">
+              <span class="spec-key">CLIENT</span>
+              <span id="meta-client" class="spec-val"></span>
+            </div>
+            <div id="row-category" class="spec-row hidden">
+              <span class="spec-key">CATEGORY</span>
+              <span id="meta-category" class="spec-val"></span>
+            </div>
+            <div id="row-updated" class="spec-row hidden">
+              <span class="spec-key">LAST UPDATED</span>
+              <span id="meta-updated" class="spec-val"></span>
+            </div>
+            <div id="row-expiry" class="spec-row hidden">
+              <span class="spec-key">ACCESS UNTIL</span>
+              <span id="meta-expiry" class="spec-val"></span>
+            </div>
+          </aside>
+        </header>
+
+        <!-- C. DOCUMENT PRESENTATION -->
+        <section class="presentation-stage" aria-label="Dokumen Presentasi">
+          <div class="stage-ruler">
+            <div class="stage-ruler-left">
+              <span class="crosshair">+</span>
+              <span class="micro-label">02 // DOCUMENT VIEWPORT</span>
+            </div>
+            <div class="stage-ruler-right">
+              <span id="iframe-status" class="micro-index">LOADING...</span>
+            </div>
           </div>
+
           <div id="iframe-loader" class="loader-line"></div>
+
           <div class="stage-viewport">
             <iframe id="drive-iframe" title="Document Preview" allow="autoplay" loading="eager"></iframe>
           </div>
-          <div class="stage-help">
-            <span>Jika dokumen gagal tampil, pastikan browser tidak memblokir cookie pihak ketiga Google atau hubungi tim Rekan&amp; untuk verifikasi izin file.</span>
-            <span class="mono">CONFIDENTIAL — FOR CLIENT REVIEW ONLY</span>
+
+          <!-- D. PROJECT INFORMATION & DOWNLOAD -->
+          <div class="stage-colophon">
+            <p class="colophon-note">
+              Dokumen ini disajikan secara eksklusif untuk keperluan peninjauan klien.
+              Jika pratinjau tidak muncul, pastikan browser tidak memblokir cookie pihak ketiga Google atau hubungi tim Rekan&amp; Studio.
+            </p>
+            <div class="colophon-actions">
+              <a id="download-btn" class="btn btn-primary hidden" target="_blank" rel="noopener noreferrer">Download Dokumen &darr;</a>
+            </div>
           </div>
         </section>
       </article>
     </main>
 
+    <!-- E. FOOTER -->
     <footer class="preview-footer">
       <div class="preview-footer-inner">
-        <span>&copy; <span id="footer-year"></span> Rekan&amp; Studio. Seluruh materi merupakan hak cipta Rekan&amp; Studio &amp; Klien terkait.</span>
-        <span class="mono">REKAN&amp; PREVIEW PORTAL — A BETTER WAY TO PRESENT OUR WORK.</span>
+        <span>&copy; <span id="footer-year"></span> Rekan&amp; Studio. Hak cipta materi dimiliki oleh Rekan&amp; Studio &amp; Klien terkait.</span>
+        <span class="footer-center">A BETTER WAY TO PRESENT OUR WORK.</span>
+        <div class="footer-right">
+          <a href="https://rekanand.id" class="footer-link" target="_blank" rel="noopener noreferrer">rekanand.id &nearr;</a>
+        </div>
       </div>
     </footer>
   </div>

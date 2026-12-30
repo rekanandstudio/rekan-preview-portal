@@ -1,31 +1,41 @@
+/* ==========================================================================
+   REKAN& STUDIO — DESIGN TOKENS
+   Editorial Dark Monochrome / Experimental Graphic System
+   ========================================================================== */
+
 :root {
-  /* REKAN& Dark Editorial Palette */
-  --bg-primary: #0a0a0a;
-  --bg-surface: #111111;
-  --bg-elevated: #161616;
-  --bg-hover: #1d1d1d;
+  /* Palette — Stark Monochrome & Warm Bone Ink */
+  --bg-canvas: #080808;
+  --bg-surface: #0e0e0e;
+  --bg-elevated: #141414;
+  --bg-hover: #1b1b1b;
 
-  --text-primary: #f2f2ef;
-  --text-secondary: #9c9c96;
-  --text-muted: #666660;
+  --ink-primary: #f2f1ed;
+  --ink-secondary: #9a9994;
+  --ink-muted: #5c5b57;
+  --ink-inverse: #080808;
 
-  --border-subtle: rgba(242, 242, 239, 0.11);
-  --border-strong: rgba(242, 242, 239, 0.24);
-  --border-focus: #f2f2ef;
+  /* Hairlines & Structural Grids */
+  --line-hairline: rgba(242, 241, 237, 0.12);
+  --line-strong: rgba(242, 241, 237, 0.28);
+  --line-focus: #f2f1ed;
 
-  --accent-signal: #e5e5e0;
-  --status-active: #5ad48a;
-  --status-expired: #e06259;
-  --status-warn: #d8a657;
+  /* Semantic Indicators (Restrained, High-Contrast) */
+  --signal-active: #63d48c;
+  --signal-expired: #e2645a;
+  --signal-warn: #d8a657;
 
   /* Typography */
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+
   /* Layout */
-  --radius-none: 0px;
-  --radius-sharp: 2px;
-  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  --container-max: 1320px;
+  --max-width: 1440px;
+  --gutter: clamp(18px, 3vw, 40px);
 }
