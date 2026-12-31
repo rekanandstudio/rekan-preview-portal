@@ -1,0 +1,265 @@
+/* ==========================================================================
+   REKAN& STUDIO — ADMIN WORKSPACE (UTILITARIAN TECHNICAL)
+   ========================================================================== */
+
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 440px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-hairline);
+  padding: 40px 0;
+}
+
+.auth-panel .meta-index {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.auth-panel h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.auth-panel .subtitle {
+  color: var(--ink-secondary);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Topbar */
+.topbar {
+  border-bottom: 1px solid var(--line-hairline);
+  background: var(--bg-canvas);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Split Architectural Workspace */
+.admin-layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  min-height: calc(100vh - 61px);
+}
+
+.panel-editor {
+  border-right: 1px solid var(--line-hairline);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-ledger {
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding: 20px var(--gutter);
+  border-bottom: 1px solid var(--line-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-header h2 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.panel-body {
+  padding: 24px var(--gutter) 48px;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.slug-preview-box {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  padding: 9px 12px;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-canvas);
+  word-break: break-all;
+}
+
+.security-note {
+  border-left: 2px solid var(--signal-warn);
+  padding: 12px 14px;
+  background: rgba(216, 166, 87, 0.05);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Search Toolbar */
+.toolbar {
+  padding: 16px var(--gutter);
+  border-bottom: 1px solid var(--line-hairline);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line-hairline);
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 0;
+  transition: border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--line-focus);
+}
+
+/* Project Ledger Rows */
+.project-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-row {
+  padding: 22px var(--gutter);
+  border-bottom: 1px solid var(--line-hairline);
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  transition: background var(--dur-fast) var(--ease-editorial);
+}
+
+.project-row:hover {
+  background: var(--bg-surface);
+}
+
+.row-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding-top: 4px;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.project-url {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  word-break: break-all;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.empty-state {
+  padding: 72px var(--gutter);
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+.empty-state .micro-label {
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-editor {
+    border-right: none;
+    border-bottom: 1px solid var(--line-hairline);
+  }
+}
+
+@media (max-width: 680px) {
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .row-index {
+    display: none;
+  }
+
+  .project-actions {
+    justify-content: flex-start;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
